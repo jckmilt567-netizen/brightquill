@@ -6,8 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
 <title>BrightQuill | Discover. Read. Imagine.</title>
+
 <style>
-:root {
+:root{
   --bg:#101827;
   --panel:#192538;
   --gold:#e9bd70;
@@ -18,7 +19,7 @@
 body{
   margin:0;
   font-family:Arial,sans-serif;
-  background:#101827;
+  background:var(--bg);
   color:var(--text);
 }
 header{
@@ -29,21 +30,18 @@ header{
   border-bottom:1px solid #29374b;
   position:sticky;
   top:0;
-  background:#101827;
+  background:var(--bg);
   z-index:10;
 }
 .logo{font-size:23px;font-weight:bold;color:var(--gold)}
 .logo span{color:white}
 button{cursor:pointer;border:0}
-.navbtn{
-  background:none;color:white;font-size:14px;
-  padding:8px;
-}
+.navbtn{background:none;color:white;padding:8px}
 .hero{
   padding:55px 22px;
   background:linear-gradient(130deg,#192c43,#101827);
 }
-.hero h1{font-size:38px;line-height:1.15;margin:10px 0}
+.hero h1{font-size:38px;line-height:1.15}
 .hero p{color:var(--muted);line-height:1.6}
 .gold{color:var(--gold)}
 .primary{
@@ -53,29 +51,39 @@ button{cursor:pointer;border:0}
   border-radius:8px;
   font-weight:bold;
 }
+.secondary{
+  background:#293b52;
+  color:white;
+  padding:12px 16px;
+  border-radius:8px;
+}
 section{padding:25px 18px}
 .sectionhead{
   display:flex;
   justify-content:space-between;
   align-items:center;
 }
-.sectionhead h2{font-size:21px}
 .search{
-  width:100%;padding:15px;
+  width:100%;
+  padding:15px;
   border-radius:9px;
-  background:#192538;
+  background:var(--panel);
   border:1px solid #35445a;
   color:white;
   margin:10px 0;
 }
 .categories{
-  display:flex;gap:9px;overflow-x:auto;
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
   padding:12px 0;
 }
 .category{
   background:#24344a;
-  color:white;padding:10px 16px;
-  border-radius:25px;white-space:nowrap;
+  color:white;
+  padding:10px 16px;
+  border-radius:25px;
+  white-space:nowrap;
 }
 .category.active{background:var(--gold);color:#172033}
 .books{
@@ -102,6 +110,11 @@ section{padding:25px 18px}
   background:linear-gradient(145deg,#425c79,#192538);
   color:#f4d9a1;
 }
+.cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
 .bookinfo{padding:12px}
 .bookinfo h3{font-size:15px;margin:5px 0}
 .bookinfo p{font-size:12px;color:var(--muted)}
@@ -122,6 +135,7 @@ section{padding:25px 18px}
   padding:25px;
   line-height:1.9;
   font-family:Georgia,serif;
+  white-space:pre-wrap;
 }
 .reader h1{color:var(--gold)}
 .form{
@@ -132,23 +146,47 @@ section{padding:25px 18px}
   border-radius:12px;
 }
 .form input,.form textarea,.form select{
-  width:100%;padding:13px;margin:8px 0;
-  border-radius:7px;border:1px solid #40516a;
-  background:#101827;color:white;
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border-radius:7px;
+  border:1px solid #40516a;
+  background:var(--bg);
+  color:white;
+}
+.form button{margin-top:8px}
+.message{
+  color:var(--gold);
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.muted{color:var(--muted)}
+.account-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
 }
 footer{
-  text-align:center;padding:30px;
+  text-align:center;
+  padding:30px;
   color:var(--muted);
   border-top:1px solid #29374b;
   margin-top:30px;
 }
 .bottomnav{
-  display:flex;justify-content:space-around;
-  background:#192538;
+  display:flex;
+  justify-content:space-around;
+  background:var(--panel);
   padding:13px 5px;
-  position:sticky;bottom:0;
+  position:sticky;
+  bottom:0;
+  z-index:9;
 }
-.bottomnav button{background:none;color:white;font-size:12px}
+.bottomnav button{
+  background:none;
+  color:white;
+  font-size:12px;
+}
 @media(min-width:700px){
   .books{grid-template-columns:repeat(4,1fr)}
   .hero{padding:80px 10%}
@@ -157,6 +195,7 @@ footer{
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -165,18 +204,23 @@ footer{
 </header>
 
 <main>
+
 <div id="home" class="page active">
+
   <div class="hero">
     <p class="gold">WELCOME TO BRIGHTQUILL</p>
     <h1>Every great journey begins with a <span class="gold">book.</span></h1>
     <p>Discover stories, explore new worlds and let your imagination grow. Your next favourite read is waiting.</p>
-    <button class="primary" onclick="document.getElementById('library').scrollIntoView()">Explore Library</button>
+    <button class="primary" onclick="goToLibrary()">Explore Library</button>
   </div>
 
   <section>
     <h2>Find your next read</h2>
-    <input class="search" id="search" placeholder="Search books or authors..." oninput="renderBooks()">
-    <div class="categories" id="categories">
+    <input class="search" id="search"
+      placeholder="Search books or authors..."
+      oninput="renderBooks()">
+
+    <div class="categories">
       <button class="category active" onclick="filterBooks('All',this)">All</button>
       <button class="category" onclick="filterBooks('Novels',this)">Novels</button>
       <button class="category" onclick="filterBooks('Poetry',this)">Poetry</button>
@@ -189,8 +233,10 @@ footer{
       <h2>Explore our library</h2>
       <span class="gold">BrightQuill</span>
     </div>
+    <div id="libraryStatus" class="muted"></div>
     <div class="books" id="books"></div>
   </section>
+
 </div>
 
 <div id="reader" class="page">
@@ -206,37 +252,63 @@ footer{
 <div id="login" class="page">
   <div class="form">
     <h2>Welcome to BrightQuill</h2>
-    <p>Create your reader account</p>
-    <input id="username" placeholder="Your name">
-    <input id="email" type="email" placeholder="Email address">
-    <button class="primary" style="width:100%" onclick="register()">Continue</button>
-    <p id="loginMessage"></p>
+    <p id="authHeading">Create your reader account</p>
+
+    <label for="username">Your name</label>
+    <input id="username" autocomplete="name"
+      placeholder="Your full name">
+
+    <label for="email">Email address</label>
+    <input id="email" type="email" autocomplete="email"
+      placeholder="Your email address">
+
+    <label for="password">Password</label>
+    <input id="password" type="password"
+      autocomplete="current-password"
+      placeholder="At least 6 characters">
+
+    <button class="primary" id="authButton"
+      style="width:100%" onclick="handleAuth()">
+      Create Reader Account
+    </button>
+
+    <button class="secondary" id="modeButton"
+      style="width:100%" onclick="toggleAuthMode()">
+      Already have an account? Sign in
+    </button>
+
+    <p id="loginMessage" class="message"></p>
+
+    <div id="signedInPanel" hidden>
+      <hr>
+      <h3 class="gold">Your account</h3>
+      <p id="accountName"></p>
+      <p id="accountEmail" class="muted"></p>
+      <p id="accountRole" class="muted"></p>
+      <button class="secondary" onclick="logout()">Sign out</button>
+    </div>
   </div>
 </div>
 
 <div id="admin" class="page">
   <div class="form">
-    <h2>Admin bookshelf</h2>
-    <p>Add a book to your catalogue.</p>
-    <input id="adminPassword" type="password" placeholder="Admin password">
-    <input id="bookTitle" placeholder="Book title">
-    <input id="bookAuthor" placeholder="Author name">
-    <select id="bookCategory">
-      <option>Novels</option>
-      <option>Poetry</option>
-      <option>Essays</option>
-    </select>
-    <textarea id="bookDescription" placeholder="Book description"></textarea>
-    <textarea id="bookContent" placeholder="Book content"></textarea>
-    <button class="primary" style="width:100%" onclick="addBook()">Add Book</button>
-    <p id="adminMessage"></p>
+    <h2>BrightQuill Administration</h2>
+    <p class="muted">
+      The secure administration dashboard is being prepared.
+    </p>
+    <p id="adminMessage" class="message">
+      Administrator access will be enabled through verified
+      Supabase admin permissions. The old demonstration password
+      has been removed.
+    </p>
   </div>
 </div>
+
 </main>
 
 <div class="bottomnav">
   <button onclick="showPage('home')">⌂<br>Home</button>
-  <button onclick="showPage('home');document.getElementById('library').scrollIntoView()">▤<br>Library</button>
+  <button onclick="goToLibrary()">▤<br>Library</button>
   <button onclick="showPage('login')">♙<br>Account</button>
   <button onclick="showPage('admin')">⚙<br>Admin</button>
 </div>
@@ -247,140 +319,501 @@ footer{
   <p>© 2026 BrightQuill. All rights reserved.</p>
 </footer>
 
-<script>
-let books=[
-{
- title:"The Silent Horizon",
- author:"BrightQuill Authors",
- category:"Novels",
- description:"A journey of courage, ambition and discovery.",
- content:"Every morning brought a new possibility. The world was full of questions, and one young dreamer was determined to find the answers. This is the beginning of a remarkable journey."
-},
-{
- title:"Whispers of the Heart",
- author:"BrightQuill Poetry",
- category:"Poetry",
- description:"Poetry about dreams, love and life.",
- content:"Within every heart lies a story waiting to be told. Some stories are spoken, others are written in silence."
-},
-{
- title:"The Power of Knowledge",
- author:"BrightQuill Essays",
- category:"Essays",
- description:"Exploring education, growth and the human mind.",
- content:"Knowledge is more than information. It is the ability to understand the world, question assumptions and build a better future."
-}
-];
-
-let currentCategory="All";
-
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- window.scrollTo(0,0);
-}
-
-function filterBooks(category,button){
- currentCategory=category;
- document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- renderBooks();
-}
-
-function renderBooks(){
- let query=document.getElementById("search").value.toLowerCase();
- let filtered=books.filter(b=>
- (currentCategory==="All"||b.category===currentCategory)&&
- (b.title.toLowerCase().includes(query)||b.author.toLowerCase().includes(query))
- );
- let container=document.getElementById("books");
- container.innerHTML="";
- if(!filtered.length){
- container.innerHTML='<div class="empty">No books found. Try another search.</div>';
- return;
- }
- filtered.forEach(book=>{
- let index=books.indexOf(book);
- let card=document.createElement("div");
- card.className="book";
- let cover=document.createElement("div");
- cover.className="cover";
- cover.textContent=book.title;
- let info=document.createElement("div");
- info.className="bookinfo";
- let title=document.createElement("h3");
- title.textContent=book.title;
- let author=document.createElement("p");
- author.textContent="By "+book.author;
- let category=document.createElement("p");
- category.textContent=book.category;
- let btn=document.createElement("button");
- btn.className="smallbtn";
- btn.textContent="Read Preview";
- btn.onclick=()=>openBook(index);
- info.append(title,author,category,btn);
- card.append(cover,info);
- container.append(card);
- });
-}
-
-function openBook(index){
- let b=books[index];
- document.getElementById("readerTitle").textContent=b.title;
- document.getElementById("readerAuthor").textContent="By "+b.author;
- document.getElementById("readerContent").textContent=b.content;
- showPage("reader");
-}
-
-function register(){
- let name=document.getElementById("username").value.trim();
- let email=document.getElementById("email").value.trim();
- if(!name||!email){
- document.getElementById("loginMessage").textContent="Please enter your name and email.";
- return;
- }
- document.getElementById("loginMessage").textContent="Welcome, "+name+"! This is a demo registration.";
-}
-
-function addBook(){
- let password=document.getElementById("adminPassword").value;
- if(password!=="brightquill-admin"){
- document.getElementById("adminMessage").textContent="Incorrect demo password.";
- return;
- }
- let title=document.getElementById("bookTitle").value.trim();
- let author=document.getElementById("bookAuthor").value.trim();
- let description=document.getElementById("bookDescription").value.trim();
- let content=document.getElementById("bookContent").value.trim();
- if(!title||!author||!content){
- document.getElementById("adminMessage").textContent="Enter title, author and content.";
- return;
- }
- books.push({title,author,category:document.getElementById("bookCategory").value,description,content});
- renderBooks();
- document.getElementById("adminMessage").textContent="Book added to this session!";
- ["bookTitle","bookAuthor","bookDescription","bookContent"].forEach(id=>document.getElementById(id).value="");
-}
-renderBooks();
-</script>
-  
-<!-- BRIGHTQUILL SUPABASE CONNECTION -->
+<!-- Supabase library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-  const BRIGHTQUILL_SUPABASE_URL =
-    "https://qkjzpkrhgutxrityfski.supabase.co";
+/* =====================================
+   BRIGHTQUILL SUPABASE CONFIGURATION
+===================================== */
 
-  const BRIGHTQUILL_SUPABASE_KEY =
-    "sb_publishable__KmCq1WR5Nb5WoaxFcaMDQ_HcuMizcp";
+const SUPABASE_URL =
+  "https://qkjzpkrhgutxrityfski.supabase.co";
 
-  const brightquillSupabase = window.supabase.createClient(
-    BRIGHTQUILL_SUPABASE_URL,
-    BRIGHTQUILL_SUPABASE_KEY
+const SUPABASE_KEY =
+  "sb_publishable__KmCq1WR5Nb5WoaxFcaMDQ_HcuMizcp";
+
+const brightquillSupabase =
+  window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
   );
 
-  console.log("BrightQuill Supabase connection initialized.");
+/* =====================================
+   BOOK CATALOGUE
+===================================== */
+
+let books = [
+  {
+    title:"The Silent Horizon",
+    author:"BrightQuill Authors",
+    category:"Novels",
+    description:"A journey of courage, ambition and discovery.",
+    content:"Every morning brought a new possibility. The world was full of questions, and one young dreamer was determined to find the answers. This is the beginning of a remarkable journey.",
+    demo:true
+  },
+  {
+    title:"Whispers of the Heart",
+    author:"BrightQuill Poetry",
+    category:"Poetry",
+    description:"Poetry about dreams, love and life.",
+    content:"Within every heart lies a story waiting to be told. Some stories are spoken, others are written in silence.",
+    demo:true
+  },
+  {
+    title:"The Power of Knowledge",
+    author:"BrightQuill Essays",
+    category:"Essays",
+    description:"Exploring education, growth and the human mind.",
+    content:"Knowledge is more than information. It is the ability to understand the world, question assumptions and build a better future.",
+    demo:true
+  }
+];
+
+let currentCategory = "All";
+let authMode = "signup";
+let currentUser = null;
+let currentProfile = null;
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+function goToLibrary(){
+  showPage("home");
+  setTimeout(()=>{
+    document.getElementById("library").scrollIntoView();
+  },100);
+}
+
+/* =====================================
+   BOOK FILTERING
+===================================== */
+
+function filterBooks(category,button){
+  currentCategory = category;
+
+  document.querySelectorAll(".category").forEach(item=>{
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  renderBooks();
+}
+
+function renderBooks(){
+  const query =
+    document.getElementById("search").value.toLowerCase();
+
+  const filtered = books.filter(book=>{
+    const matchesCategory =
+      currentCategory==="All" ||
+      book.category===currentCategory;
+
+    const matchesSearch =
+      book.title.toLowerCase().includes(query) ||
+      book.author.toLowerCase().includes(query);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const container = document.getElementById("books");
+  container.innerHTML = "";
+
+  if(!filtered.length){
+    container.innerHTML =
+      '<div class="empty">No books found. Try another search.</div>';
+    return;
+  }
+
+  filtered.forEach(book=>{
+    const index = books.indexOf(book);
+
+    const card = document.createElement("div");
+    card.className = "book";
+
+    const cover = document.createElement("div");
+    cover.className = "cover";
+
+    if(book.cover_url){
+      const img = document.createElement("img");
+      img.src = book.cover_url;
+      img.alt = book.title + " cover";
+      cover.appendChild(img);
+    }else{
+      cover.textContent = book.title;
+    }
+
+    const info = document.createElement("div");
+    info.className = "bookinfo";
+
+    const title = document.createElement("h3");
+    title.textContent = book.title;
+
+    const author = document.createElement("p");
+    author.textContent = "By " + book.author;
+
+    const category = document.createElement("p");
+    category.textContent = book.category;
+
+    const button = document.createElement("button");
+    button.className = "smallbtn";
+    button.textContent = "Read";
+
+    button.onclick = ()=>openBook(index);
+
+    info.append(title,author,category,button);
+    card.append(cover,info);
+    container.append(card);
+  });
+}
+
+/* =====================================
+   LOAD PUBLISHED BOOKS FROM DATABASE
+===================================== */
+
+async function loadPublishedBooks(){
+  const status = document.getElementById("libraryStatus");
+
+  status.textContent = "Loading published books...";
+
+  const {data,error} = await brightquillSupabase
+    .from("books")
+    .select("id,title,description,price,currency,cover_url,author_id")
+    .eq("is_published",true);
+
+  if(error){
+    console.error("Book loading error:",error);
+    status.textContent =
+      "Showing sample books. Published books could not be loaded.";
+    renderBooks();
+    return;
+  }
+
+  const databaseBooks = (data || []).map(book=>({
+    id:book.id,
+    title:book.title,
+    author:"BrightQuill Author",
+    category:"Novels",
+    description:book.description || "",
+    content:"",
+    price:book.price,
+    currency:book.currency,
+    cover_url:book.cover_url,
+    database:true
+  }));
+
+  books = books.filter(book=>book.demo);
+  books = books.concat(databaseBooks);
+
+  status.textContent =
+    databaseBooks.length + " published database book(s) found.";
+
+  renderBooks();
+}
+
+/* =====================================
+   READ BOOKS
+===================================== */
+
+async function openBook(index){
+  const book = books[index];
+
+  document.getElementById("readerTitle").textContent = book.title;
+  document.getElementById("readerAuthor").textContent =
+    "By " + book.author;
+
+  const contentBox =
+    document.getElementById("readerContent");
+
+  contentBox.textContent = "Loading book...";
+
+  showPage("reader");
+
+  if(book.demo){
+    contentBox.textContent = book.content;
+    return;
+  }
+
+  if(!currentUser){
+    contentBox.textContent =
+      "Please sign in to access this manuscript.";
+
+    setTimeout(()=>showPage("login"),1200);
+    return;
+  }
+
+  const {data,error} = await brightquillSupabase
+    .from("book_content")
+    .select("manuscript")
+    .eq("book_id",book.id)
+    .maybeSingle();
+
+  if(error || !data){
+    contentBox.textContent =
+      "This manuscript is not available to your account. " +
+      "It may require a completed purchase or additional access permission.";
+    console.error("Manuscript access:",error);
+    return;
+  }
+
+  contentBox.textContent = data.manuscript;
+}
+
+/* =====================================
+   REGISTRATION AND LOGIN
+===================================== */
+
+function toggleAuthMode(){
+  authMode = authMode==="signup" ? "login" : "signup";
+
+  const nameField = document.getElementById("username");
+  const heading = document.getElementById("authHeading");
+  const authButton = document.getElementById("authButton");
+  const modeButton = document.getElementById("modeButton");
+
+  nameField.style.display =
+    authMode==="signup" ? "block" : "none";
+
+  heading.textContent =
+    authMode==="signup"
+    ? "Create your reader account"
+    : "Sign in to your reader account";
+
+  authButton.textContent =
+    authMode==="signup" ? "Create Reader Account" : "Sign In";
+
+  modeButton.textContent =
+    authMode==="signup"
+    ? "Already have an account? Sign in"
+    : "New reader? Create an account";
+
+  document.getElementById("loginMessage").textContent = "";
+}
+
+async function handleAuth(){
+  const name =
+    document.getElementById("username").value.trim();
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  const message =
+    document.getElementById("loginMessage");
+
+  const button =
+    document.getElementById("authButton");
+
+  if(!email || !password || (authMode==="signup" && !name)){
+    message.textContent =
+      "Please complete all required fields.";
+    return;
+  }
+
+  if(password.length < 6){
+    message.textContent =
+      "Your password must have at least 6 characters.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Please wait...";
+  message.textContent = "";
+
+  try{
+
+    if(authMode==="signup"){
+
+      const {data,error} =
+        await brightquillSupabase.auth.signUp({
+          email:email,
+          password:password,
+          options:{
+            data:{
+              full_name:name
+            }
+          }
+        });
+
+      if(error) throw error;
+
+      if(data.session){
+        message.textContent =
+          "Your account has been created successfully!";
+      }else{
+        message.textContent =
+          "Registration submitted. Check your email for a confirmation link before signing in.";
+      }
+
+    }else{
+
+      const {data,error} =
+        await brightquillSupabase.auth.signInWithPassword({
+          email:email,
+          password:password
+        });
+
+      if(error) throw error;
+
+      currentUser = data.user;
+
+      await loadProfile();
+
+      message.textContent =
+        "Welcome back to BrightQuill!";
+
+      showAccountPanel();
+      await loadPublishedBooks();
+    }
+
+  }catch(error){
+    message.textContent =
+      error.message || "Something went wrong. Please try again.";
+
+  }finally{
+    button.disabled = false;
+    button.textContent =
+      authMode==="signup"
+      ? "Create Reader Account"
+      : "Sign In";
+  }
+}
+
+/* =====================================
+   LOAD READER PROFILE
+===================================== */
+
+async function loadProfile(){
+  if(!currentUser) return;
+
+  const {data,error} = await brightquillSupabase
+    .from("profiles")
+    .select("id,full_name,role")
+    .eq("id",currentUser.id)
+    .maybeSingle();
+
+  if(error){
+    console.error("Profile loading error:",error);
+    currentProfile = null;
+    return;
+  }
+
+  currentProfile = data;
+}
+
+function showAccountPanel(){
+  document.getElementById("signedInPanel").hidden = false;
+
+  document.getElementById("accountName").textContent =
+    "Name: " + (
+      currentProfile?.full_name ||
+      currentUser?.user_metadata?.full_name ||
+      "Reader"
+    );
+
+  document.getElementById("accountEmail").textContent =
+    "Email: " + (currentUser?.email || "");
+
+  document.getElementById("accountRole").textContent =
+    "Account type: " + (currentProfile?.role || "reader");
+
+  document.getElementById("username").style.display = "none";
+  document.getElementById("password").style.display = "none";
+  document.getElementById("email").style.display = "none";
+  document.getElementById("authButton").style.display = "none";
+  document.getElementById("modeButton").style.display = "none";
+}
+
+function showSignedOutForm(){
+  document.getElementById("signedInPanel").hidden = true;
+
+  document.getElementById("username").style.display =
+    authMode==="signup" ? "block" : "none";
+
+  document.getElementById("password").style.display = "block";
+  document.getElementById("email").style.display = "block";
+  document.getElementById("authButton").style.display = "block";
+  document.getElementById("modeButton").style.display = "block";
+}
+
+/* =====================================
+   LOGOUT
+===================================== */
+
+async function logout(){
+  const {error} = await brightquillSupabase.auth.signOut();
+
+  if(error){
+    document.getElementById("loginMessage").textContent =
+      error.message;
+    return;
+  }
+
+  currentUser = null;
+  currentProfile = null;
+
+  document.getElementById("loginMessage").textContent =
+    "You have signed out successfully.";
+
+  showSignedOutForm();
+  showPage("login");
+}
+
+/* =====================================
+   CHECK EXISTING SESSION
+===================================== */
+
+async function initializeBrightQuill(){
+
+  const {data,error} =
+    await brightquillSupabase.auth.getSession();
+
+  if(error){
+    console.error("Session error:",error);
+  }
+
+  currentUser = data?.session?.user || null;
+
+  if(currentUser){
+    await loadProfile();
+    showAccountPanel();
+  }
+
+  await loadPublishedBooks();
+}
+
+brightquillSupabase.auth.onAuthStateChange(
+  (event,session)=>{
+    currentUser = session?.user || null;
+
+    if(event==="SIGNED_OUT"){
+      currentProfile = null;
+      showSignedOutForm();
+    }
+  }
+);
+
+/* =====================================
+   INITIALIZE WEBSITE
+===================================== */
+
+renderBooks();
+initializeBrightQuill();
+
 </script>
-<!-- END BRIGHTQUILL SUPABASE CONNECTION -->
+
 </body>
-</html>
+      </html>
+  
