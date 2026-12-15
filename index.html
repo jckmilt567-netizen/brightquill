@@ -1213,6 +1213,28 @@ async function publishAdminBook(bookId){
   await loadPublishedBooks();
   }
   
+function startBookPurchase(index){
+  const book = books[index];
+
+  if(!currentUser){
+    alert("Please sign in before purchasing a book.");
+    showPage("login");
+    return;
+  }
+
+  if(!book){
+    alert("Book not found.");
+    return;
+  }
+
+  alert(
+    "BrightQuill Checkout\n\n" +
+    "Book: " + book.title + "\n" +
+    "Price: " + book.currency + " " + book.price +
+    "\n\nM-Pesa checkout is being prepared. No payment has been requested."
+  );
+  }
+  
 </script>
 
 </body>
