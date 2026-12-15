@@ -397,6 +397,9 @@ function showPage(id){
 
   // Protect the administrator page
   if(id === "admin"){
+    if(id === "admin"){
+  updateAdminDashboard();
+    }
     if(!currentUser || currentProfile?.role !== "admin"){
       alert("Access denied. Administrator permission required.");
       return;
