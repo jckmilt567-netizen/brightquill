@@ -927,6 +927,158 @@ brightquillSupabase.auth.onAuthStateChange(
 renderBooks();
 initializeBrightQuill();
 
+// BRIGHTQUILL BOOK MANAGEMENT CONNECTION
+
+document.getElementById("bookForm")?.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("bookFormMessage");
+  const button = document.getElementById("saveBookButton");
+
+  if (!currentUser || currentProfile?.role !== "admin") {
+    message.textContent = "Administrator access required.";
+    return;
+  }
+
+  const title = document.getElementById("bookTitle").value.trim();
+  const author = document.getElementById("bookAuthor").value.trim();
+  const category = document.getElementById("bookCategory").value;
+  const description = document.getElementById("bookDescription").value.trim();
+  const price = Number(document.getElementById("bookPrice").value);
+  const currency = document.getElementById("bookCurrency").value;
+  const shouldPublish = document.getElementById("bookStatus").value === "true";
+
+  const coverFile = document.getElementById("bookCover").files[0];
+  const manuscriptFile = document.getElementById("bookManuscript").files[0];
+
+  if (!title || !author || !category || !description ||
+      !manuscriptFile || price < 0 || !Number.isFinite(price)) {
+    message.textContent = "Please complete all required fields correctly.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Saving book...";
+  message.textContent = "Preparing your book...";
+
+  let coverPath = null;
+  let manuscriptPath = null;
+  let bookId = null;
+
+  try {
+    // Find category ID
+    const { data: categoryData, error: categoryError } =
+      await brightquillSupabase
+        .from("categories")
+        .select("id")
+        .eq("name", category)
+        .single();
+
+    if (categoryError) throw categoryError;
+
+    // Upload optional cover
+    if (coverFile) {
+      const coverName =
+        currentUser.id + "/" + crypto.randomUUID() + "-" +
+        coverFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+      const { error: coverError } =
+        await brightquillSupabase.storage
+          .from("brightquill-covers")
+          .upload(coverName, coverFile);
+
+      if (coverError) throw coverError;
+
+      coverPath = coverName;
+    }
+
+    const coverUrl = coverPath
+      ? brightquillSupabase.storage
+          .from("brightquill-covers")
+          .getPublicUrl(coverPath).data.publicUrl
+      : null;
+
+    message.textContent = "Saving book details...";
+
+    // Create the book initially as a draft
+    const { data: newBook, error: bookError } =
+      await brightquillSupabase
+        .from("books")
+        .insert({
+          author_id: currentUser.id,
+          category_id: categoryData.id,
+          title: title,
+          description: description,
+          price: price,
+          currency: currency,
+          cover_url: coverUrl,
+          is_published: false
+        })
+        .select("id")
+        .single();
+
+    if (bookError) throw bookError;
+
+    bookId = newBook.id;
+
+    // Upload manuscript to private storage
+    message.textContent = "Uploading PDF manuscript...";
+
+    manuscriptPath =
+      currentUser.id + "/" + bookId + "-" +
+      manuscriptFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+    const { error: manuscriptError } =
+      await brightquillSupabase.storage
+        .from("brightquill-books")
+        .upload(manuscriptPath, manuscriptFile);
+
+    if (manuscriptError) throw manuscriptError;
+
+    // Save the private file path
+    const { error: contentError } =
+      await brightquillSupabase
+        .from("book_content")
+        .insert({
+          book_id: bookId,
+          manuscript: "",
+          file_path: manuscriptPath
+        });
+
+    if (contentError) throw contentError;
+
+    // Publish only after all uploads and database saves succeed
+    if (shouldPublish) {
+      const { error: publishError } =
+        await brightquillSupabase
+          .from("books")
+          .update({ is_published: true })
+          .eq("id", bookId);
+
+      if (publishError) throw publishError;
+    }
+
+    message.textContent = shouldPublish
+      ? "Book successfully uploaded and published!"
+      : "Book successfully saved as a draft!";
+
+    document.getElementById("bookForm").reset();
+
+    await loadPublishedBooks();
+
+  } catch (error) {
+    console.error("Book saving error:", error);
+
+    message.textContent =
+      "Could not complete the upload: " +
+      (error.message || "Please check your database permissions.");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Save Book";
+  }
+});
+      
 </script>
 
 </body>
