@@ -618,8 +618,7 @@ async function openBook(index){
   document.getElementById("readerAuthor").textContent =
     "By " + book.author;
 
-  const contentBox =
-    document.getElementById("readerContent");
+  const contentBox = document.getElementById("readerContent");
 
   contentBox.textContent = "Loading book...";
 
@@ -633,28 +632,53 @@ async function openBook(index){
   if(!currentUser){
     contentBox.textContent =
       "Please sign in to access this manuscript.";
-
     setTimeout(()=>showPage("login"),1200);
     return;
   }
 
   const {data,error} = await brightquillSupabase
     .from("book_content")
-    .select("manuscript")
+    .select("manuscript,file_path")
     .eq("book_id",book.id)
     .maybeSingle();
 
   if(error || !data){
     contentBox.textContent =
-      "This manuscript is not available to your account. " +
-      "It may require a completed purchase or additional access permission.";
+      "This manuscript is not available to your account.";
     console.error("Manuscript access:",error);
     return;
   }
 
-  contentBox.textContent = data.manuscript;
-}
+  // Open private PDF using a temporary signed URL
+  if(data.file_path){
+    const {data:fileData,error:fileError} =
+      await brightquillSupabase.storage
+        .from("brightquill-books")
+        .createSignedUrl(data.file_path,3600);
 
+    if(fileError || !fileData?.signedUrl){
+      contentBox.textContent =
+        "Unable to open this PDF. Please check your access permissions.";
+      console.error("PDF access error:",fileError);
+      return;
+    }
+
+    const pdfFrame = document.createElement("iframe");
+    pdfFrame.src = fileData.signedUrl;
+    pdfFrame.title = book.title;
+    pdfFrame.style.width = "100%";
+    pdfFrame.style.height = "75vh";
+    pdfFrame.style.border = "none";
+
+    contentBox.replaceChildren(pdfFrame);
+    return;
+  }
+
+  // Support older text manuscripts
+  contentBox.textContent = data.manuscript || "No manuscript available.";
+}
+  
+  
 /* =====================================
    REGISTRATION AND LOGIN
 ===================================== */
