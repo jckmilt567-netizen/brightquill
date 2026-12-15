@@ -649,12 +649,19 @@ async function openBook(index){
     .eq("book_id",book.id)
     .maybeSingle();
 
-  if(error || !data){
-    contentBox.textContent =
-      "This manuscript is not available to your account.";
-    console.error("Manuscript access:",error);
-    return;
-  }
+  if(error){
+  contentBox.textContent =
+    "Database error: " + error.message;
+  console.error("Manuscript access:",error);
+  return;
+}
+
+if(!data){
+  contentBox.textContent =
+    "No manuscript record found for book ID: " + book.id;
+  console.error("Missing manuscript record:",book.id);
+  return;
+}
 
   // Open private PDF using a temporary signed URL
   if(data.file_path){
