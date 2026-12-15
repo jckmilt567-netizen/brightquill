@@ -305,12 +305,65 @@ footer{
 
     <div class="form">
       <h3>Book Management</h3>
-      <p class="muted">Manage the books published on BrightQuill.</p>
-      <div id="adminBooks" class="muted">
-        Book management will load here.
-      </div>
-    </div>
+      
+<div id="adminBooks">
+  <form id="bookForm" class="form">
 
+    <h4>Add a New Book</h4>
+
+    <label for="bookTitle">Book Title</label>
+    <input type="text" id="bookTitle" placeholder="Enter book title" required>
+
+    <label for="bookAuthor">Author Name</label>
+    <input type="text" id="bookAuthor" placeholder="Enter author name" required>
+
+    <label for="bookCategory">Book Category</label>
+    <select id="bookCategory" required>
+      <option value="">Select category</option>
+      <option value="Novels">Novels</option>
+      <option value="Poetry">Poetry</option>
+      <option value="Essays">Essays</option>
+    </select>
+
+    <label for="bookDescription">Book Description</label>
+    <textarea id="bookDescription" placeholder="Describe your book" required></textarea>
+
+    <label for="bookPrice">Book Price</label>
+    <input type="number" id="bookPrice" min="0" step="0.01" value="0" required>
+
+    <label for="bookCurrency">Currency</label>
+    <select id="bookCurrency" required>
+      <option value="KES">KES</option>
+      <option value="USD">USD</option>
+    </select>
+
+    <label for="bookCover">Book Cover Image</label>
+    <input type="file" id="bookCover" accept="image/*">
+
+    <label for="bookManuscript">Book Manuscript (PDF)</label>
+    <input type="file" id="bookManuscript" accept=".pdf,application/pdf" required>
+
+    <label for="bookStatus">Publishing Status</label>
+    <select id="bookStatus" required>
+      <option value="false">Save as Draft</option>
+      <option value="true">Publish Book</option>
+    </select>
+
+    <button type="submit" id="saveBookButton">
+      Save Book
+    </button>
+
+    <p id="bookFormMessage" class="message"></p>
+
+  </form>
+
+  <h4>Existing Books</h4>
+  <div id="adminBookList">
+    Your books will appear here.
+  </div>
+</div>
+      
+      
     <div class="form">
       <h3>Platform Overview</h3>
       <p id="adminStats" class="muted">
