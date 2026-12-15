@@ -503,6 +503,7 @@ function filterBooks(category,button){
   renderBooks();
 }
 
+
 function renderBooks(){
   const query =
     document.getElementById("search").value.toLowerCase();
@@ -558,17 +559,29 @@ function renderBooks(){
     const category = document.createElement("p");
     category.textContent = book.category;
 
+    const price = document.createElement("p");
+    price.textContent =
+      Number(book.price) === 0
+        ? "FREE"
+        : book.currency + " " + book.price;
+
     const button = document.createElement("button");
     button.className = "smallbtn";
-    button.textContent = "Read";
 
-    button.onclick = ()=>openBook(index);
+    if(Number(book.price) === 0){
+      button.textContent = "Read";
+      button.onclick = ()=>openBook(index);
+    }else{
+      button.textContent = "Buy Book";
+      button.onclick = ()=>startBookPurchase(index);
+    }
 
-    info.append(title,author,category,button);
+    info.append(title,author,category,price,button);
     card.append(cover,info);
     container.append(card);
   });
-}
+  }
+    
 
 /* =====================================
    LOAD PUBLISHED BOOKS FROM DATABASE
