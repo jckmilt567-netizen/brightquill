@@ -290,22 +290,34 @@ footer{
   </div>
 </div>
 
-< id="admin" class="page">
-  <div class="fdivorm">
-    <h2>BrightQuill Administration</h2>
-    <p class="muted">
-      The secure administration dashboard is being prepared.
-    </p>
-    <p id="adminMessage" class="message">
-      Administrator access will be enabled through verified
-      Supabase admin permissions. The old demonstration password
-      has been removed.
-    </p>
-  </div>
-</div>
 
-</main>
+<div id="admin" class="page">
+  <section>
+    <h2 class="gold">BrightQuill Admin Dashboard</h2>
+    <p class="muted">Welcome to your administration centre.</p>
 
+    <div class="form">
+      <h3>Administrator Account</h3>
+      <p id="adminMessage" class="message">
+        Checking administrator permissions...
+      </p>
+    </div>
+
+    <div class="form">
+      <h3>Book Management</h3>
+      <p class="muted">Manage the books published on BrightQuill.</p>
+      <div id="adminBooks" class="muted">
+        Book management will load here.
+      </div>
+    </div>
+
+    <div class="form">
+      <h3>Platform Overview</h3>
+      <p id="adminStats" class="muted">
+        Dashboard statistics will appear here.
+      </p>
+    </div>
+  </section>
 <div class="bottomnav">
   <button onclick="showPage('home')">⌂<br>Home</button>
   <button onclick="goToLibrary()">▤<br>Library</button>
