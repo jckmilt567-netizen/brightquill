@@ -363,5 +363,24 @@ function addBook(){
 }
 renderBooks();
 </script>
+  
+<!-- BRIGHTQUILL SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const BRIGHTQUILL_SUPABASE_URL =
+    "https://qkjzpkrhgutxrityfski.supabase.co";
+
+  const BRIGHTQUILL_SUPABASE_KEY =
+    "sb_publishable__KmCq1WR5Nb5WoaxFcaMDQ_HcuMizcp";
+
+  const brightquillSupabase = window.supabase.createClient(
+    BRIGHTQUILL_SUPABASE_URL,
+    BRIGHTQUILL_SUPABASE_KEY
+  );
+
+  console.log("BrightQuill Supabase connection initialized.");
+</script>
+<!-- END BRIGHTQUILL SUPABASE CONNECTION -->
 </body>
 </html>
