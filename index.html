@@ -765,6 +765,21 @@ function showAccountPanel(){
   document.getElementById("modeButton").style.display = "none";
 }
 
+function updateAdminDashboard(){
+
+  const message = document.getElementById("adminMessage");
+
+  if(!message) return;
+
+  if(currentUser && currentProfile?.role === "admin"){
+    message.textContent =
+      "Administrator access verified. Welcome to BrightQuill!";
+  } else {
+    message.textContent =
+      "Administrator access is not available.";
+  }
+  }
+  
 function showSignedOutForm(){
   document.getElementById("signedInPanel").hidden = true;
 
