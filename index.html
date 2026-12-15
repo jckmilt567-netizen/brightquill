@@ -741,6 +741,7 @@ async function loadProfile(){
   }
 
   currentProfile = data;
+  updateAdminDashboard();
 }
 function showAccountPanel(){
   document.getElementById("signedInPanel").hidden = false;
