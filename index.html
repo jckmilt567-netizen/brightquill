@@ -1294,6 +1294,91 @@ async function startBookPurchase(index){
   }
   
   
+async function loadAdminPayments(){
+  const container = document.getElementById("adminPayments");
+
+  if(!currentUser || currentProfile?.role !== "admin"){
+    container.textContent = "Administrator access required.";
+    return;
+  }
+
+  container.textContent = "Loading payment requests...";
+
+  const {data,error} = await brightquillSupabase
+    .from("purchases")
+    .select("id,reader_id,book_id,amount,currency,payment_status,mpesa_transaction_code");
+
+  if(error){
+    container.textContent = "Could not load payments: " + error.message;
+    console.error("Payment loading error:",error);
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if(!data || data.length === 0){
+    container.textContent = "No payment requests yet.";
+    return;
+  }
+
+  data.forEach(payment=>{
+    const card = document.createElement("div");
+    card.style.padding = "12px";
+    card.style.margin = "10px 0";
+    card.style.border = "1px solid #777";
+    card.style.borderRadius = "8px";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Reader ID: " + payment.reader_id +
+      "\nBook ID: " + payment.book_id +
+      "\nAmount: " + payment.currency + " " + payment.amount +
+      "\nM-Pesa code: " + (payment.mpesa_transaction_code || "Not provided") +
+      "\nStatus: " + payment.payment_status;
+
+    details.style.whiteSpace = "pre-wrap";
+    card.appendChild(details);
+
+    if(payment.payment_status === "pending"){
+      const approveButton = document.createElement("button");
+      approveButton.textContent = "Approve Verified Payment";
+      approveButton.type = "button";
+      approveButton.onclick = ()=>{
+        approveAdminPayment(payment.id);
+      };
+      card.appendChild(approveButton);
+    }
+
+    container.appendChild(card);
+  });
+}
+
+async function approveAdminPayment(paymentId){
+  if(!currentUser || currentProfile?.role !== "admin"){
+    alert("Administrator access required.");
+    return;
+  }
+
+  if(!confirm("Have you verified this payment in the M-Pesa account?")){
+    return;
+  }
+
+  const {error} = await brightquillSupabase
+    .from("purchases")
+    .update({payment_status:"paid"})
+    .eq("id",paymentId)
+    .eq("payment_status","pending");
+
+  if(error){
+    alert("Approval failed: " + error.message);
+    console.error("Payment approval error:",error);
+    return;
+  }
+
+  alert("Payment marked as paid.");
+  await loadAdminPayments();
+      }
+  
 </script>
 
 </body>
