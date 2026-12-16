@@ -471,13 +471,12 @@ function showPage(id){
 
   // Protect the administrator page
   if(id === "admin"){
-    if(id === "admin"){
-  updateAdminDashboard();
-    }
     if(!currentUser || currentProfile?.role !== "admin"){
       alert("Access denied. Administrator permission required.");
       return;
     }
+
+    updateAdminDashboard();
   }
 
   const targetPage = document.getElementById(id);
@@ -494,6 +493,8 @@ function showPage(id){
   targetPage.classList.add("active");
   window.scrollTo(0,0);
 }
+  
+
   
 function goToLibrary(){
   showPage("home");
