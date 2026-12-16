@@ -556,6 +556,46 @@ function renderBooks(){
       const img = document.createElement("img");
       img.src = book.cover_url;
       img.alt = book.title + " cover";
+
+
+function renderBooks(){
+  const query =
+    document.getElementById("search").value.toLowerCase();
+
+  const filtered = books.filter(book=>{
+    const matchesCategory =
+      currentCategory==="All" ||
+      book.category===currentCategory;
+
+    const matchesSearch =
+      book.title.toLowerCase().includes(query) ||
+      book.author.toLowerCase().includes(query);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const container = document.getElementById("books");
+  container.innerHTML = "";
+
+  if(!filtered.length){
+    container.innerHTML =
+      '<div class="empty">No books found. Try another search.</div>';
+    return;
+  }
+
+  filtered.forEach(book=>{
+    const index = books.indexOf(book);
+
+    const card = document.createElement("div");
+    card.className = "book";
+
+    const cover = document.createElement("div");
+    cover.className = "cover";
+
+    if(book.cover_url){
+      const img = document.createElement("img");
+      img.src = book.cover_url;
+      img.alt = book.title + " cover";
       cover.appendChild(img);
     }else{
       cover.textContent = book.title;
@@ -577,12 +617,12 @@ function renderBooks(){
     price.textContent =
       Number(book.price) === 0
         ? "FREE"
-        : book.currency + " " + book.price;
+        : (book.currency || "KES") + " " + book.price;
 
     const button = document.createElement("button");
     button.className = "smallbtn";
 
-    if(Number(book.price) === 0){
+    if(Number(book.price) === 0 || book.isPurchased === true){
       button.textContent = "Read";
       button.onclick = ()=>openBook(index);
     }else{
@@ -594,9 +634,8 @@ function renderBooks(){
     card.append(cover,info);
     container.append(card);
   });
-}
-    
-
+    }
+      
 /* =====================================
    LOAD PUBLISHED BOOKS FROM DATABASE
 ===================================== */
