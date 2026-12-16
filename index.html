@@ -1294,6 +1294,7 @@ async function startBookPurchase(index){
   }
   
   
+
 async function loadAdminPayments(){
   const container = document.getElementById("adminPayments");
 
@@ -1321,7 +1322,21 @@ async function loadAdminPayments(){
     return;
   }
 
-  data.forEach(payment=>{
+  for(const payment of data){
+    const [readerResult,bookResult] = await Promise.all([
+      brightquillSupabase
+        .from("profiles")
+        .select("full_name")
+        .eq("id",payment.reader_id)
+        .maybeSingle(),
+
+      brightquillSupabase
+        .from("books")
+        .select("title")
+        .eq("id",payment.book_id)
+        .maybeSingle()
+    ]);
+
     const card = document.createElement("div");
     card.style.padding = "12px";
     card.style.margin = "10px 0";
@@ -1329,9 +1344,10 @@ async function loadAdminPayments(){
     card.style.borderRadius = "8px";
 
     const details = document.createElement("p");
+
     details.textContent =
-      "Reader ID: " + payment.reader_id +
-      "\nBook ID: " + payment.book_id +
+      "Reader: " + (readerResult.data?.full_name || "Name unavailable") +
+      "\nBook: " + (bookResult.data?.title || "Title unavailable") +
       "\nAmount: " + payment.currency + " " + payment.amount +
       "\nM-Pesa code: " + (payment.mpesa_transaction_code || "Not provided") +
       "\nStatus: " + payment.payment_status;
@@ -1350,8 +1366,9 @@ async function loadAdminPayments(){
     }
 
     container.appendChild(card);
-  });
-}
+  }
+      }
+  
 
 async function approveAdminPayment(paymentId){
   if(!currentUser || currentProfile?.role !== "admin"){
