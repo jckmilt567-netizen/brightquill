@@ -370,7 +370,21 @@ footer{
   
 </div>
       
-      
+     <div class="form">
+  <h3>M-Pesa Payment Verification</h3>
+
+  <p class="muted">
+    Review customer payments and approve verified transactions.
+  </p>
+
+  <div id="adminPayments">
+    Loading payment requests...
+  </div>
+
+  <button type="button" onclick="loadAdminPayments()">
+    Refresh Payments
+  </button>
+     </div> 
     <div class="form">
       <h3>Platform Overview</h3>
       <p id="adminStats" class="muted">
