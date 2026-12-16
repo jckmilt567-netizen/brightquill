@@ -1213,27 +1213,72 @@ async function publishAdminBook(bookId){
   await loadPublishedBooks();
   }
   
-function startBookPurchase(index){
+
+async function startBookPurchase(index){
   const book = books[index];
 
   if(!currentUser){
-    alert("Please sign in before purchasing a book.");
+    alert("Please sign in before purchasing.");
     showPage("login");
     return;
   }
 
-  if(!book){
-    alert("Book not found.");
+  if(!book || !book.database){
+    alert("This book cannot be purchased yet.");
+    return;
+  }
+
+  // Enter your mum's M-Pesa number here on GitHub
+  const mpesaNumber = "ENTER_MUMS_MPESA_NUMBER_HERE";
+
+  if(mpesaNumber === "ENTER_MUMS_MPESA_NUMBER_HERE"){
+    alert("M-Pesa number has not been configured yet.");
+    return;
+  }
+
+  const instructions =
+    "BRIGHTQUILL M-PESA PAYMENT\n\n" +
+    "Book: " + book.title + "\n" +
+    "Amount: " + book.currency + " " + book.price + "\n\n" +
+    "Send payment to M-Pesa number:\n" +
+    mpesaNumber + "\n\n" +
+    "After paying, enter your M-Pesa transaction code.";
+
+  alert(instructions);
+
+  const transactionCode = prompt(
+    "Enter your M-Pesa transaction code:"
+  );
+
+  if(!transactionCode || !transactionCode.trim()){
+    alert("Purchase request cancelled.");
+    return;
+  }
+
+  const {error} = await brightquillSupabase
+    .from("purchases")
+    .insert({
+      reader_id: currentUser.id,
+      book_id: book.id,
+      amount: book.price,
+      currency: book.currency,
+      payment_status: "pending",
+      mpesa_transaction_code: transactionCode.trim().toUpperCase()
+    });
+
+  if(error){
+    alert("Could not submit purchase: " + error.message);
+    console.error("Purchase error:",error);
     return;
   }
 
   alert(
-    "BrightQuill Checkout\n\n" +
-    "Book: " + book.title + "\n" +
-    "Price: " + book.currency + " " + book.price +
-    "\n\nM-Pesa checkout is being prepared. No payment has been requested."
+    "Purchase request submitted!\n\n" +
+    "Your payment is awaiting administrator verification. " +
+    "The book will unlock after payment is confirmed."
   );
   }
+  
   
 </script>
 
