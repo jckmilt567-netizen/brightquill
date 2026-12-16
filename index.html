@@ -614,9 +614,26 @@ async function loadPublishedBooks(){
   if(error){
     console.error("Book loading error:",error);
     status.textContent =
-      "Showing sample books. Published books could not be loaded.";
+      "Published books could not be loaded.";
     renderBooks();
     return;
+  }
+
+  let paidBookIds = [];
+
+  if(currentUser){
+    const {data:purchases,error:purchaseError} =
+      await brightquillSupabase
+        .from("purchases")
+        .select("book_id")
+        .eq("reader_id",currentUser.id)
+        .eq("payment_status","paid");
+
+    if(purchaseError){
+      console.error("Purchase loading error:",purchaseError);
+    }else{
+      paidBookIds = (purchases || []).map(p=>p.book_id);
+    }
   }
 
   const databaseBooks = (data || []).map(book=>({
@@ -629,7 +646,8 @@ async function loadPublishedBooks(){
     price:book.price,
     currency:book.currency,
     cover_url:book.cover_url,
-    database:true
+    database:true,
+    isPurchased:paidBookIds.includes(book.id)
   }));
 
   books = books.filter(book=>book.demo);
@@ -640,6 +658,7 @@ async function loadPublishedBooks(){
 
   renderBooks();
 }
+  
 
 /* =====================================
    READ BOOKS
